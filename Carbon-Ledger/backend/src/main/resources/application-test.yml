@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:carbonledger-test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+  cache:
+    type: simple
+
+app:
+  jwt:
+    secret: test-only-secret-key-that-is-long-enough-for-hs256-signing
+    expiration-minutes: 60
+  encryption-key: test-only-encryption-key-32-chars!!
+  upload-dir: ${java.io.tmpdir}/carbonledger-test-uploads
+  cors-origins: http://localhost:5173
+  demo-data: false

@@ -27,3 +27,12 @@ frontend/.vite/
 # TS build info
 frontend/tsconfig.tsbuildinfo
 backend/.mvn/
+
+# Deployment copy build artifacts
+Carbon-Ledger/backend/target/
+Carbon-Ledger/backend/data/
+Carbon-Ledger/backend/uploads/
+Carbon-Ledger/frontend/node_modules/
+Carbon-Ledger/frontend/dist/
+Carbon-Ledger/frontend/.vite/
+Carbon-Ledger/frontend/tsconfig.tsbuildinfo

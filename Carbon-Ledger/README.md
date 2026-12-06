@@ -1,18 +1,20 @@
 # CarbonLedger deployment folder
 
-Self-contained Docker Compose deployment for **CarbonLedger**. It builds the
-backend (`../backend`) and frontend (`../frontend`) and runs them together with
-PostgreSQL and Redis.
+Self-contained Docker Compose deployment for **CarbonLedger**. It contains the
+full project source (backend + frontend) and runs everything together with
+PostgreSQL and Redis. Copy this folder to any server with Docker and deploy.
 
 ## Layout
 
 ```
-Carbon-Ledger/            <- you are here (deployment folder)
+Carbon-Ledger/            <- you are here (self-contained deployable project)
 ├── docker-compose.yml    <- production-style stack
 ├── deploy.env.example    <- copy to .env and edit secrets
 ├── deploy.ps1            <- Windows helper
 ├── deploy.sh             <- Linux/macOS helper
-└── README.md
+├── README.md
+├── backend/              <- Spring Boot API source + Dockerfile
+└── frontend/             <- React/Vite source + Dockerfile + nginx.conf
 ```
 
 ## Deploy
@@ -60,5 +62,5 @@ docker compose down -v            # stop and delete data volumes
 - **Schema:** the project has no migration tool yet, so the first run uses
   `DDL_AUTO=update`. Switch to `validate` once the schema is established.
 - **Demo data:** set `DEMO_DATA=false` for a real production deployment.
-- Promote to a real server by copying the whole project and running this folder
-  on that host (Docker + Docker Compose required).
+- Promote to a real server by copying **this folder only** to that host and
+  running `deploy.sh --build` (Docker + Docker Compose required).
