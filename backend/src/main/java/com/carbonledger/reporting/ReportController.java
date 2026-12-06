@@ -187,7 +187,7 @@ public class ReportController {
     private boolean isAllowed(ReportingStatus from, ReportingStatus to) {
         return switch (from) {
             case DRAFT -> to == ReportingStatus.IN_REVIEW;
-            case REVIEW -> to == ReportingStatus.APPROVED || to == ReportingStatus.DRAFT;
+            case IN_REVIEW -> to == ReportingStatus.APPROVED || to == ReportingStatus.DRAFT;
             case APPROVED -> to == ReportingStatus.PUBLISHED || to == ReportingStatus.DRAFT;
             case PUBLISHED -> to == ReportingStatus.DRAFT; // new revision cycle
         };

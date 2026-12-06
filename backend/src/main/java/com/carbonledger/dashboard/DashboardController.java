@@ -61,11 +61,12 @@ public class DashboardController {
             String month = c.getCalculatedAt().toString().substring(0, 7);
             byMonth.merge(month, v, Double::sum);
         }
+        final double totalForTargets = total;
         List<TargetProgress> targets = targetRepo.findByOrganizationIdOrderByTargetYearAsc(orgId).stream().map(t -> {
             double targetKg = t.getBaselineEmissionsKgCo2e() * (1.0 - (t.getReductionPercent() / 100.0));
-            double progress = t.getBaselineEmissionsKgCo2e() <= 0 ? 0 : Math.max(0, Math.min(100, ((t.getBaselineEmissionsKgCo2e() - total) / (t.getBaselineEmissionsKgCo2e() - targetKg)) * 100.0));
+            double progress = t.getBaselineEmissionsKgCo2e() <= 0 ? 0 : Math.max(0, Math.min(100, ((t.getBaselineEmissionsKgCo2e() - totalForTargets) / (t.getBaselineEmissionsKgCo2e() - targetKg)) * 100.0));
             if (Double.isNaN(progress) || Double.isInfinite(progress)) progress = 0;
-            return new TargetProgress(t.getId(), t.getName(), t.getBaselineYear(), t.getTargetYear(), t.getBaselineEmissionsKgCo2e(), targetKg, total, round(progress));
+            return new TargetProgress(t.getId(), t.getName(), t.getBaselineYear(), t.getTargetYear(), t.getBaselineEmissionsKgCo2e(), targetKg, totalForTargets, round(progress));
         }).toList();
 
         return new DashboardResponse(round(total), round(s1), round(s2), round(s3),
