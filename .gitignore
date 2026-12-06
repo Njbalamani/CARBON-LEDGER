@@ -23,3 +23,7 @@ frontend/.vite/
 
 # Misc
 *.local
+
+# TS build info
+frontend/tsconfig.tsbuildinfo
+backend/.mvn/
