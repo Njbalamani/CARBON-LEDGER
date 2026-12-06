@@ -1,0 +1,48 @@
+# Optional local stack (development convenience)
+# Docker is optional and not a development priority for this project.
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: carbonledger
+      POSTGRES_USER: carbonledger
+      POSTGRES_PASSWORD: carbonledger
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
+  backend:
+    build: ./backend
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:postgresql://postgres:5432/carbonledger
+      DB_USERNAME: carbonledger
+      DB_PASSWORD: carbonledger
+      JWT_SECRET: change-this-to-a-long-random-secret-at-least-32-chars
+      ENCRYPTION_KEY: change-this-to-a-32-byte-key-value!!
+      CACHE_PROVIDER: redis
+      REDIS_URL: redis://redis:6379
+      CORS_ORIGINS: http://localhost:5173
+      DEMO_DATA: "false"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+      - redis
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

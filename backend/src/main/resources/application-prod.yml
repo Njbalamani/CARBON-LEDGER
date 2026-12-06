@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/carbonledger}
+    username: ${DB_USERNAME:carbonledger}
+    password: ${DB_PASSWORD:change-me}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate
+  h2:
+    console:
+      enabled: false
+  cache:
+    type: ${CACHE_PROVIDER:redis}
+
+app:
+  demo-data: false

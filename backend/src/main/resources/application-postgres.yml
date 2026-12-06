@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/carbonledger}
+    username: ${SPRING_DATASOURCE_USERNAME:carbonledger}
+    password: ${SPRING_DATASOURCE_PASSWORD:carbonledger}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+  cache:
+    type: ${CACHE_TYPE:simple}
+  data:
+    redis:
+      url: ${REDIS_URL:redis://localhost:6379}
